@@ -1,0 +1,127 @@
+<html>
+	<head>
+		<title>Simple Interest Calculator</title>
+		
+		<style>
+			*{font-size:25px; text-align:center; }
+
+			h1
+			{
+    				color: red;
+    				font-size: 30px;
+			}
+			body
+			{
+    				background-color: azure;
+
+    				display: flex;
+    				flex-direction: column;
+
+    				justify-content: center;
+    				align-items: center;
+
+    				min-height: 75vh;
+			}
+			.fc
+			{
+    				border: solid;
+    				padding: 3%;
+    				width: 30%;
+   				border-radius: 30px;
+    				background-color: white;
+
+    				box-shadow: 0px 0px 15px gray;
+			}
+			input
+			{
+    				border-radius: 10px;
+    				padding: 10px;
+			}
+			.btn
+			{
+    				border-radius: 10px;
+    				cursor: pointer;
+    				transition: 0.3s;
+			}
+			.btn:hover{background-color:blue;color:white;}
+		</style>
+	</head>
+
+<body>
+	<h1>Simple Interest Calculator</h1>
+	<div class="fc">
+	<form onSubmit="calculate(event)">
+		<input type="number" step="any" id="p" min="1"
+		placeholder="Enter Principal Amount (P)"/>
+		<br/><br/>
+
+	
+		<input type="number" step="any" id="r" min="1"
+		placeholder="Enter Rate of Interest (R)"/>
+		<br/><br/>
+
+
+		<input type="number" step="1" id="t" min="1"
+		placeholder="Enter Time Period (T)"/>
+		<br/><br/>
+
+
+		<input type="submit" class="btn" value="Calculate"/>
+	</form>
+	</div>
+		<h2 id="msg"></h2>
+
+<script>
+
+	function calculate(event)
+	{
+		event.preventDefault();
+		let p = document.getElementById("p");
+		let r = document.getElementById("r");
+		let t = document.getElementById("t");
+		let msg = document.getElementById("msg");
+
+		if(p.value==="")
+		{
+			alert("Please Enter Principal Amount");
+			msg.innerHTML="";
+			p.focus();
+			return;
+		}
+
+		if(r.value==="")
+		{
+			alert("Please Enter Rate of Interest");
+			msg.innerHTML="";
+			r.focus();
+			return;
+		}
+
+		if(t.value==="")
+		{
+			alert("Please Enter Time Period");
+			msg.innerHTML="";
+			t.focus();
+			return;
+		}
+
+		
+		let pa = parseFloat(p.value);
+		let ri = parseFloat(r.value);
+		let tp = parseFloat(t.value);
+
+		let si = (pa*ri*tp)/100;
+		let total = pa + si;
+		msg.innerHTML =
+"Simple Interest for ₹" + pa +
+" is <span style='color:green'>₹" + si.toFixed(2) +
+"</span> (Yearly Calculated)" +
+"<br/>" +
+"Total Amount = <span style='color:blue'>₹" +
+total.toFixed(2) +
+"</span>";
+	}
+
+</script>
+</body>
+</html>
