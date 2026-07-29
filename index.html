@@ -1,127 +1,218 @@
 <html>
-	<head>
-		<title>Simple Interest Calculator</title>
-		
-		<style>
-			*{font-size:25px; text-align:center; }
+<head>
+    <title>Simple Interest Calculator</title>
 
-			h1
-			{
-    				color: red;
-    				font-size: 30px;
-			}
-			body
-			{
-    				background-color: azure;
+    <style>
+        *{
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
 
-    				display: flex;
-    				flex-direction: column;
+        body{
+            margin:0;
+            min-height:75vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#dcfce7,#f0fdf4);
+        }
 
-    				justify-content: center;
-    				align-items: center;
+        h1{
+            font-size:29px;
+            color:#14532d;
+            margin-bottom:20px;
+            text-shadow:1px 1px 10px rgba(0,0,0,0.08);
+        }
 
-    				min-height: 75vh;
-			}
-			.fc
-			{
-    				border: solid;
-    				padding: 3%;
-    				width: 30%;
-   				border-radius: 30px;
-    				background-color: white;
+        .fc{
+            width:90%;
+            max-width:420px;
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.12);
+            transition:0.3s;
+        }
 
-    				box-shadow: 0px 0px 15px gray;
-			}
-			input
-			{
-    				border-radius: 10px;
-    				padding: 10px;
-			}
-			.btn
-			{
-    				border-radius: 10px;
-    				cursor: pointer;
-    				transition: 0.3s;
-			}
-			.btn:hover{background-color:blue;color:white;}
-		</style>
-	</head>
+        .fc:hover{
+            transform:translateY(-4px);
+        }
+
+        input[type="number"]{
+            width:100%;
+            padding:12px;
+            border-radius:12px;
+            border:1px solid #cbd5e1;
+            outline:none;
+            font-size:18px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+
+        input[type="number"]:focus{
+            border-color:#16a34a;
+            box-shadow:0 0 8px rgba(22,163,74,0.3);
+        }
+
+        .section{
+            margin:15px 0;
+            padding:10px;
+        }
+
+        label{
+            font-size:16px;
+            display:block;
+            margin-bottom:6px;
+            color:#14532d;
+            text-align:center;
+        }
+
+        .btn-row{
+            display:flex;
+            gap:12px;
+            margin-top:15px;
+        }
+
+        .btn, .rebtn{
+            flex:1;
+            padding:12px;
+            border:none;
+            border-radius:12px;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn{
+            background:#16a34a;
+            color:white;
+        }
+
+        .btn:hover{
+            background:#15803d;
+            transform:scale(1.03);
+        }
+
+        .rebtn{
+            background:#ef4444;
+            color:white;
+        }
+
+        .rebtn:hover{
+            background:#dc2626;
+            transform:scale(1.03);
+        }
+
+        #msg{
+            margin-top:20px;
+            font-size:23px;
+            font-weight:bold;
+            color:#111827;
+            text-align:center;
+        }
+
+        .note{
+            margin-top:18px;
+            padding-top:14px;
+            border-top:1px dashed #cbd5e1;
+            font-size:13px;
+            color:#94a3b8;
+            text-align:center;
+        }
+    </style>
+</head>
 
 <body>
-	<h1>Simple Interest Calculator</h1>
-	<div class="fc">
-	<form onSubmit="calculate(event)">
-		<input type="number" step="any" id="p" min="1"
-		placeholder="Enter Principal Amount (P)"/>
-		<br/><br/>
 
-	
-		<input type="number" step="any" id="r" min="1"
-		placeholder="Enter Rate of Interest (R)"/>
-		<br/><br/>
+<h1>Simple Interest Calculator</h1>
 
+<div class="fc">
+    <form onsubmit="calculate(event)">
 
-		<input type="number" step="1" id="t" min="1"
-		placeholder="Enter Time Period (T)"/>
-		<br/><br/>
+        <div class="section">
+            <label for="p">Principal Amount (P)</label>
+            <input type="number" step="any" id="p" min="1" placeholder="e.g. 50000" />
+        </div>
 
+        <div class="section">
+            <label for="r">Rate of Interest (R)</label>
+            <input type="number" step="any" id="r" min="1" placeholder="e.g. 7.5" />
+        </div>
 
-		<input type="submit" class="btn" value="Calculate"/>
-	</form>
-	</div>
-		<h2 id="msg"></h2>
+        <div class="section">
+            <label for="t">Time Period (T)</label>
+            <input type="number" step="1" id="t" min="1" placeholder="e.g. 3" />
+        </div>
+
+        <div class="btn-row">
+            <input type="submit" class="btn" value="Calculate" />
+            <input type="button" class="rebtn" value="Reset" onclick="resetForm()" />
+        </div>
+
+        <div class="note">Note : Interest is Calculated yearly</div>
+
+    </form>
+</div>
+
+<h2 id="msg"></h2>
 
 <script>
+function calculate(event)
+{
+    event.preventDefault();
 
-	function calculate(event)
-	{
-		event.preventDefault();
-		let p = document.getElementById("p");
-		let r = document.getElementById("r");
-		let t = document.getElementById("t");
-		let msg = document.getElementById("msg");
+    let p = document.getElementById("p");
+    let r = document.getElementById("r");
+    let t = document.getElementById("t");
+    let msg = document.getElementById("msg");
 
-		if(p.value==="")
-		{
-			alert("Please Enter Principal Amount");
-			msg.innerHTML="";
-			p.focus();
-			return;
-		}
+    if(p.value==="")
+    {
+        alert("Please Enter Principal Amount");
+        msg.innerHTML="";
+        p.focus();
+        return;
+    }
+    if(r.value==="")
+    {
+        alert("Please Enter Rate of Interest");
+        msg.innerHTML="";
+        r.focus();
+        return;
+    }
+    if(t.value==="")
+    {
+        alert("Please Enter Time Period");
+        msg.innerHTML="";
+        t.focus();
+        return;
+    }
 
-		if(r.value==="")
-		{
-			alert("Please Enter Rate of Interest");
-			msg.innerHTML="";
-			r.focus();
-			return;
-		}
+    let pa = parseFloat(p.value);
+    let ri = parseFloat(r.value);
+    let tp = parseFloat(t.value);
+    let si = (pa*ri*tp)/100;
+    let total = pa + si;
 
-		if(t.value==="")
-		{
-			alert("Please Enter Time Period");
-			msg.innerHTML="";
-			t.focus();
-			return;
-		}
+    msg.innerHTML =
+        "Simple Interest for ₹" + pa +
+        " is <span style='color:#16a34a'>₹" + si.toFixed(2) +
+        "</span> (Yearly Calculated)" +
+        "<br/>" +
+        "Total Amount = <span style='color:#15803d'>₹" +
+        total.toFixed(2) +
+        "</span>";
+}
 
-		
-		let pa = parseFloat(p.value);
-		let ri = parseFloat(r.value);
-		let tp = parseFloat(t.value);
-
-		let si = (pa*ri*tp)/100;
-		let total = pa + si;
-		msg.innerHTML =
-"Simple Interest for ₹" + pa +
-" is <span style='color:green'>₹" + si.toFixed(2) +
-"</span> (Yearly Calculated)" +
-"<br/>" +
-"Total Amount = <span style='color:blue'>₹" +
-total.toFixed(2) +
-"</span>";
-	}
-
+function resetForm()
+{
+    document.getElementById("p").value = "";
+    document.getElementById("r").value = "";
+    document.getElementById("t").value = "";
+    document.getElementById("msg").innerHTML = "";
+}
 </script>
+
 </body>
 </html>
